@@ -6,8 +6,7 @@ import os
 from pathlib import Path
 
 import click
-import sh
-from epprint import epprint
+import hs
 
 
 def func_test():
@@ -30,11 +29,11 @@ class chdir:
         os.chdir(self.path)
         # epprint(f"with-chdir: {self.path=}")
         if self.unwrite:
-            sh.chmod("+w", ".")
+            hs.chmod("+w", ".")
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         if self.unwrite:
-            sh.chmod("-w", ".")
+            hs.chmod("-w", ".")
         os.chdir(self.orig_path)
 
 
