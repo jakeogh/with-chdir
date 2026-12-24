@@ -29,11 +29,11 @@ class chdir:
         os.chdir(self.path)
         # epprint(f"with-chdir: {self.path=}")
         if self.unwrite:
-            hs.chmod("+w", ".")
+            hs.Command("chmod")("+w", ".")
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         if self.unwrite:
-            hs.chmod("-w", ".")
+            hs.Command("chmod")("-w", ".")
         os.chdir(self.orig_path)
 
 
